@@ -122,16 +122,13 @@ Hidden state `h` 已经聚合了 KV cache，并包含 target 对 prefix token �
 
 可能的优化方向：
 
-1. **从复用 feature 转向复用 KV cache**  
+1. **从复用 feature 转向复用 KV cache**\
    让 draft 使用 target 的 K/V，但自行重新计算对 prefix 的注意力权重，减少 hidden state 中历史注意力偏见的影响。（dflash idea）
-
-2. **增加 draft model 容量**  
+2. **增加 draft model 容量**\
    使用更多层或更多参数提升长距离预测能力。
-
-3. **提高 draft 自身建模能力**  
+3. **提高 draft 自身建模能力**\
    改进蒸馏数据、训练目标和架构，而不是只依赖 target feature。
-
-4. **调整 verification 准则**  
+4. **调整 verification 准则**\
    放宽接受条件可提高接受长度，但会失去严格无损保证。
 
 ### 2.4 Draft 运行时间
@@ -548,16 +545,13 @@ Batch size 决定可选范围，接受率决定范围内的具体档位。
 
 Spec Decoding 的性能优化可以归纳为四个问题：
 
-1. **候选是否足够准**  
+1. **候选是否足够准**\
    由 draft 架构、训练方式、target feature/KV 复用方式和预测距离决定。
-
-2. **候选是否足够便宜**  
+2. **候选是否足够便宜**\
    由 draft 层数、LM head、softmax、TP 通信和 CUDA Graph 决定。
-
-3. **验证是否充分利用硬件**  
+3. **验证是否充分利用硬件**\
    由 batch size、tree width、定宽布局、paged KV 和 target 当前瓶颈决定。
-
-4. **draft 与 target 是否合理协同**  
+4. **draft 与 target 是否合理协同**\
    由同卡或分离部署、数据依赖、TP group、显存预算和异步执行能力决定。
 
 最终应以端到端指标判断，而不是单独优化接受率：
