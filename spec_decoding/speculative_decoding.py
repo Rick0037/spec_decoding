@@ -27,8 +27,22 @@ PS: 这套“不一致就直接用 target 的” 只在 greedy 下成立 。
 target / draft 须为 HF CausalLM,词表需一致。
 """
 
-from __future__ import annotations
+"""
+cd /root/autodl-tmp/code/spec-decoding-main
 
+HF_HOME=/root/autodl-tmp/hf_cache \
+HF_HUB_OFFLINE=1 \
+TRANSFORMERS_OFFLINE=1 \
+PYTHONPATH=. \
+SPEC_E2E_TARGET=JackFram/llama-160m \
+SPEC_E2E_DRAFT=JackFram/llama-68m \
+SPEC_E2E_PROMPT="The capital of France is" \
+SPEC_E2E_MAX_NEW=32 \
+SPEC_E2E_GAMMA=4 \
+.venv/bin/python tests/test_speculative_decoding_e2e_llama.py
+"""
+
+import argparse
 from dataclasses import dataclass, replace
 from typing import Optional, Tuple, Union
 
@@ -207,3 +221,43 @@ def speculative_greedy_decode_from_strings(
     )
     text = tokenizer.decode(out[0], skip_special_tokens=True)
     return out, text
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="运行朴素链式 greedy 投机解码")
+    parser.add_argument("--target", default="JackFram/llama-160m")
+    parser.add_argument("--draft", default="JackFram/llama-68m")
+    parser.add_argument("--prompt", default="The capital of France is")
+    parser.add_argument("--max-new-tokens", type=int, default=32)
+    parser.add_argument("--num-draft-tokens", type=int, default=4)
+    arguments = parser.parse_args()
+
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype = torch.float16 if device.type == "cuda" else torch.float32
+    tokenizer = AutoTokenizer.from_pretrained(arguments.target)
+    target = (
+        AutoModelForCausalLM.from_pretrained(arguments.target, dtype=dtype)
+        .to(device)
+        .eval()
+    )
+    draft = (
+        AutoModelForCausalLM.from_pretrained(arguments.draft, dtype=dtype)
+        .to(device)
+        .eval()
+    )
+
+    _, output_text = speculative_greedy_decode_from_strings(
+        target,
+        draft,
+        tokenizer,
+        arguments.prompt,
+        max_new_tokens=arguments.max_new_tokens,
+        config=SpeculativeConfig(num_draft_tokens=arguments.num_draft_tokens),
+    )
+    print(output_text)
+
+
+if __name__ == "__main__":
+    main()
