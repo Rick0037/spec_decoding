@@ -76,6 +76,7 @@ def main() -> None:
         make_eagle1_draft_topk_fn,
     )
 
+    # target_used 是实际加载的 target 路径/ID，仅用于性能日志记录。
     tok, target, target_used = _load_target(args.target, device, dtype)
 
     # 真实 EAGLE-1 draft(单 bin);build 自动检测 Llama2 无 qkv bias,加载真实权重(无 final norm)

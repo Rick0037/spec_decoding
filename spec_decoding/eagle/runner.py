@@ -346,6 +346,7 @@ class Eagle1Generator:
 
         # pdb.set_trace()
 
+        # * 例: prompt_len=6 时，past 保存 6 个 token 在各层的 K/V，供后续 verify/sync 增量复用。
         past = out0.past_key_values
 
         # out_ids 之后那一位的 target logits(extend verify 的 root 接受参照)+ 末 token 的 hidden
@@ -355,6 +356,7 @@ class Eagle1Generator:
         torch.Size([1, 6, 32000])
         取最后一个单词的voc
         """
+        # * 例: [1,6,32000] -> [32000]，表示 prompt 后第 7 个位置的 target logits。
         recovery_logits = out0.logits[0, -1]
         """
         - 是 tuple ，长度 =`num_hidden_layers + 1`
@@ -363,7 +365,7 @@ class Eagle1Generator:
         - `[-1]` = 最后一层（且已经过 final norm)
         - 每个元素形状`[B, S, H]`
         """
-        # * root_hidden.shape = [batch_size, hidden_state]
+        # * 例: hidden_layer_index=-1 时取最后一层第 6 个 token 的 hidden，[1,6,H] -> [1,H]。
         root_hidden = out0.hidden_states[self.cfg.hidden_layer_index][:, -1, :]
 
         while new_tok < max_new_tokens:
