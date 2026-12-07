@@ -143,6 +143,9 @@ def _select_append_root_child(
         # 确定根必被接受: root 预测直接取根 token 本身, 不需要外部 recovery logits.
         target_next_tokens = [token_ids[0]] + tree_next_tokens.tolist()
     else:
+        # * root_logits [vocab] -> argmax -> [1]; 与树的 [tree_len] 拼成 [tree_len+1] 后只 tolist 一次(一次 D2H)
+        # * 例: root 预测 18160, 树节点预测 [23557, 18160, 23557]
+        # *   -> target_next_tokens=[18160, 23557, 18160, 23557], 下标 0 是 root, i+1 是树节点 i
         root_next_token = root_logits.reshape(-1).argmax(dim=-1, keepdim=True)
         target_next_tokens = torch.cat([root_next_token, tree_next_tokens]).tolist()
 
