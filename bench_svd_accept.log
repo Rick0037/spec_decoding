@@ -1,0 +1,519 @@
+[vl] loading target /root/autodl-tmp/models/Qwen3-VL-8B-Instruct ...
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<11:21,  1.10it/s]Loading weights:   7%|▋         | 49/750 [00:01<00:10, 65.99it/s]Loading weights:  10%|█         | 77/750 [00:01<00:09, 68.60it/s]Loading weights:  13%|█▎        | 96/750 [00:01<00:09, 66.29it/s]Loading weights:  15%|█▍        | 110/750 [00:01<00:09, 68.19it/s]Loading weights:  16%|█▋        | 122/750 [00:02<00:09, 66.49it/s]Loading weights:  18%|█▊        | 132/750 [00:02<00:08, 69.66it/s]Loading weights:  19%|█▉        | 142/750 [00:02<00:09, 65.23it/s]Loading weights:  20%|██        | 151/750 [00:02<00:08, 67.95it/s]Loading weights:  21%|██        | 159/750 [00:02<00:08, 69.83it/s]Loading weights:  23%|██▎       | 169/750 [00:02<00:09, 63.37it/s]Loading weights:  24%|██▍       | 180/750 [00:03<00:09, 61.12it/s]Loading weights:  25%|██▌       | 191/750 [00:03<00:09, 60.08it/s]Loading weights:  27%|██▋       | 202/750 [00:03<00:07, 69.46it/s]Loading weights:  28%|██▊       | 213/750 [00:03<00:07, 75.78it/s]Loading weights:  30%|██▉       | 224/750 [00:03<00:07, 68.65it/s]Loading weights:  31%|███▏      | 235/750 [00:03<00:06, 76.10it/s]Loading weights:  33%|███▎      | 246/750 [00:03<00:07, 69.13it/s]Loading weights:  34%|███▍      | 257/750 [00:04<00:07, 64.06it/s]Loading weights:  36%|███▌      | 268/750 [00:04<00:07, 62.36it/s]Loading weights:  37%|███▋      | 279/750 [00:04<00:07, 59.92it/s]Loading weights:  39%|███▊      | 290/750 [00:04<00:06, 67.63it/s]Loading weights:  40%|████      | 301/750 [00:04<00:06, 64.65it/s]Loading weights:  42%|████▏     | 312/750 [00:04<00:07, 61.87it/s]Loading weights:  43%|████▎     | 323/750 [00:05<00:06, 69.47it/s]Loading weights:  45%|████▍     | 334/750 [00:05<00:06, 65.25it/s]Loading weights:  46%|████▌     | 345/750 [00:05<00:05, 71.91it/s]Loading weights:  47%|████▋     | 356/750 [00:05<00:05, 67.02it/s]Loading weights:  49%|████▉     | 367/750 [00:05<00:06, 63.65it/s]Loading weights:  50%|█████     | 378/750 [00:05<00:05, 71.51it/s]Loading weights:  52%|█████▏    | 389/750 [00:06<00:05, 65.83it/s]Loading weights:  57%|█████▋    | 431/750 [00:06<00:02, 137.96it/s]Loading weights:  64%|██████▎   | 477/750 [00:06<00:01, 209.61it/s]Loading weights:  68%|██████▊   | 511/750 [00:06<00:00, 239.50it/s]Loading weights:  76%|███████▌  | 568/750 [00:06<00:00, 324.05it/s]Loading weights:  81%|████████  | 605/750 [00:06<00:00, 335.43it/s]Loading weights:  86%|████████▋ | 647/750 [00:06<00:00, 358.64it/s]Loading weights:  93%|█████████▎| 699/750 [00:06<00:00, 404.15it/s]Loading weights:  99%|█████████▉| 742/750 [00:07<00:00, 319.08it/s]Loading weights: 100%|██████████| 750/750 [00:07<00:00, 106.96it/s]
+[vl] num_layers=36 eagle_layers=[2, 18, 33]
+[vl] svd head rank=512 candidates=128 energy=0.5510 recon_error=0.6711
+
+--- sample 0 ---
+question: How many food item is shown in the bar graph?
+truth:    14
+spec:     To determine the number of food items shown in the bar graph, we need to count each distinct horizontal bar, as each bar represents one food commodity.
+
+Let's list them out by reading the labels on the left side of the graph, from top to bottom:
+
+1.  Lamb
+2.  Corn
+3.  Barley
+4.  Rye
+5.  Beef
+6.  Wheat
+7.  Coffee
+8.  Tea
+9.  Peanuts
+10. Palm oil
+11. Pork
+12. Rice
+13. Sugar
+14. Cocoa
+
+By counting each of these
+baseline: To determine the number of food items shown in the bar graph, we need to count each distinct horizontal bar, as each bar represents one food commodity.
+
+Let's list them out by reading the labels on the left side of the graph, from top to bottom:
+
+1.  Lamb
+2.  Corn
+3.  Barley
+4.  Rye
+5.  Beef
+6.  Wheat
+7.  Coffee
+8.  Tea
+9.  Peanuts
+10. Palm oil
+11. Pork
+12. Rice
+13. Sugar
+14. Cocoa
+
+By counting each of
+lossless=True new=131 rounds=34 accept/round=3.85
+
+--- sample 1 ---
+question: What is the difference in value between Lamb and Corn?
+truth:    0.57
+spec:     To find the difference in value between Lamb and Corn, we need to:
+
+1.  **Identify the value for Lamb:** Looking at the bar chart, the value for Lamb is listed as **103.7**.
+2.  **Identify the value for Corn:** Looking at the bar chart, the value for Corn is listed as **103.13**.
+3.  **Calculate the difference:** Subtract the smaller value (Corn) from the larger value (Lamb).
+
+    Difference = Value of Lamb - Value of Corn
+    Difference = 103.7 - 103.13
+    Difference
+baseline: To find the difference in value between Lamb and Corn, we need to:
+
+1.  **Identify the value for Lamb:** Looking at the bar chart, the value for Lamb is listed as **103.7**.
+2.  **Identify the value for Corn:** Looking at the bar chart, the value for Corn is listed as **103.13**.
+3.  **Calculate the difference:** Subtract the smaller value (Corn) from the larger value (Lamb).
+
+    Difference = Value of Lamb - Value of Corn
+    Difference = 103.7 - 103.1
+lossless=True new=134 rounds=33 accept/round=4.06
+
+--- sample 2 ---
+question: How many bars are shown in the chart?
+truth:    3
+spec:     To determine the number of bars shown in the chart, I will examine the visual elements presented.
+
+1.  **Identify the chart type:** The chart is a horizontal bar chart. In this type of chart, each bar represents a single data point or category.
+
+2.  **Locate the categories:** On the vertical (y) axis, there are labels for three distinct countries:
+    - Mauritania
+    - Fiji
+    - Madagascar
+
+3.  **Count the bars:** Each of these three country labels has a corresponding horizontal bar extending to the right.
+    - The top bar is labeled "Mauritania".
+    - The middle
+baseline: To determine the number of bars shown in the chart, I will examine the visual elements presented.
+
+1.  **Identify the chart type:** The chart is a horizontal bar chart. In this type of chart, each bar represents a single data point or category.
+
+2.  **Locate the categories:** On the vertical (y) axis, there are labels for three distinct countries:
+    - Mauritania
+    - Fiji
+    - Madagascar
+
+3.  **Count the bars:** Each of these three country labels has a corresponding horizontal bar extending to the right.
+    - The top bar is labeled "Mauritania".
+    -
+lossless=True new=132 rounds=46 accept/round=2.87
+
+--- sample 3 ---
+question: Is the sum value of Madagascar more then Fiji?
+truth:    No
+spec:     Let's analyze the bar chart step by step to answer the question.
+
+1.  **Identify the values for each country:**
+    -   The chart shows the "Armed forces personnel as share of total population" for three countries in 1985.
+    -   For **Madagascar**, the value is **0.21%**.
+    -   For **Fiji**, the value is **0.38%**.
+
+2.  **Compare the two values:**
+    -   We need to determine if the value for Madagascar (0.21%) is more than the value for Fiji (0.38%).
+    -
+baseline: Let's analyze the bar chart step by step to answer the question.
+
+1.  **Identify the values for each country:**
+    -   The chart shows the "Armed forces personnel as share of total population" for three countries in 1985.
+    -   For **Madagascar**, the value is **0.21%**.
+    -   For **Fiji**, the value is **0.38%**.
+
+2.  **Compare the two values:**
+    -   We need to determine if the value for Madagascar (0.21%) is more than the value for Fiji (0
+lossless=True new=137 rounds=43 accept/round=3.19
+
+--- sample 4 ---
+question: What's the value of the lowest bar?
+truth:    23
+spec:     To find the value of the lowest bar, let's examine the chart step by step.
+
+1.  **Identify the bars and their values:** The chart displays two sets of bars, one for 2015 and one for 2016. Each set has two bars representing two different opinions: "Limit its military role" and "Play a more active military role".
+
+    -   **2016:**
+        -   "Limit its military role": 62%
+        -   "Play a more active military role": 29%
+    -   **2015:**
+        -   "Limit its
+baseline: To find the value of the lowest bar, let's examine the chart step by step.
+
+1.  **Identify the bars and their values:** The chart displays two sets of bars, one for 2015 and one for 2016. Each set has two bars representing two different opinions: "Limit its military role" and "Play a more active military role".
+
+    -   **2016:**
+        -   "Limit its military role": 62%
+        -   "Play a more active military role": 29%
+    -   **2015:**
+        -
+lossless=True new=133 rounds=33 accept/round=4.03
+
+--- sample 5 ---
+question: What is the difference between the highest and the lowest green bar??
+truth:    6
+spec:     To find the difference between the highest and the lowest green bar, we need to:
+
+1.  **Identify the green bars and their values:**
+    -   The green bars represent the percentage of respondents who believe Japan should "Play a more active military role".
+    -   In 2016, the green bar value is **29%**.
+    -   In 2015, the green bar value is **23%**.
+
+2.  **Determine the highest and lowest values among these green bars:**
+    -   The highest value is **29%** (from 2016).
+    -
+baseline: To find the difference between the highest and the lowest green bar, we need to:
+
+1.  **Identify the green bars and their values:**
+    -   The green bars represent the percentage of respondents who believe Japan should "Play a more active military role".
+    -   In 2016, the green bar value is **29%**.
+    -   In 2015, the green bar value is **23%**.
+
+2.  **Determine the highest and lowest values among these green bars:**
+    -   The highest value is **29%** (from 20
+lossless=True new=136 rounds=31 accept/round=4.39
+
+--- sample 6 ---
+question: What percent who think of President Donald Trump as Dangerous?
+truth:    62
+spec:     To find the percentage of people who think of President Donald Trump as "Dangerous", I will follow these steps:
+
+1.  **Identify the correct category:** Look at the vertical bar chart. The categories are listed on the y-axis. I need to find the bar labeled "Dangerous".
+
+2.  **Locate the corresponding value:** Once I find the "Dangerous" bar, I look at the number at the end of that bar, which represents the percentage.
+
+3.  **Read the value:** The bar for "Dangerous" extends to a value labeled "62".
+
+4.  **Verify the context:** The chart title
+baseline: To find the percentage of people who think of President Donald Trump as "Dangerous", I will follow these steps:
+
+1.  **Identify the correct category:** Look at the vertical bar chart. The categories are listed on the y-axis. I need to find the bar labeled "Dangerous".
+
+2.  **Locate the corresponding value:** Once I find the "Dangerous" bar, I look at the number at the end of that bar, which represents the percentage.
+
+3.  **Read the value:** The bar for "Dangerous" extends to a value labeled "62".
+
+4.  **Verify the context:** The
+lossless=True new=132 rounds=44 accept/round=3.00
+
+--- sample 7 ---
+question: Is the sum of the percents of Charismatic and Well-qualified to be president more than A strong leader ?
+truth:    Yes
+spec:     To determine if the sum of the percentages for "Charismatic" and "Well-qualified to be president" is more than the percentage for "A strong leader", we need to:
+
+1.  **Identify the percentage for "Charismatic"**: From the bar chart, the value is 39%.
+2.  **Identify the percentage for "Well-qualified to be president"**: From the bar chart, the value is 26%.
+3.  **Calculate the sum of these two percentages**: 39% + 26% = 65%.
+4.  **Identify the percentage for "A strong leader"
+baseline: To determine if the sum of the percentages for "Charismatic" and "Well-qualified to be president" is more than the percentage for "A strong leader", we need to:
+
+1.  **Identify the percentage for "Charismatic"**: From the bar chart, the value is 39%.
+2.  **Identify the percentage for "Well-qualified to be president"**: From the bar chart, the value is 26%.
+3.  **Calculate the sum of these two percentages**: 39% + 26% = 65%.
+4.  **Identify the percentage
+lossless=True new=136 rounds=28 accept/round=4.86
+
+--- sample 8 ---
+question: What was the 4th most popular emotion?
+truth:    Inspired
+spec:     To determine the 4th most popular emotion, we need to look at the "NET" column, which represents the total percentage of social media users who experience that emotion (either "Frequently" or "Sometimes").
+
+Let's list the emotions and their corresponding NET percentages from the chart:
+
+1.  **Amused**: 88%
+2.  **Angry**: 71%
+3.  **Connected**: 71%
+4.  **Inspired**: 69%
+5.  **Depressed**: 49%
+6.  **Lonely**: 31%
+
+Now, we rank them from highest to lowest
+baseline: To determine the 4th most popular emotion, we need to look at the "NET" column, which represents the total percentage of social media users who experience that emotion (either "Frequently" or "Sometimes").
+
+Let's list the emotions and their corresponding NET percentages from the chart:
+
+1.  **Amused**: 88%
+2.  **Angry**: 71%
+3.  **Connected**: 71%
+4.  **Inspired**: 69%
+5.  **Depressed**: 49%
+6.  **Lonely**: 31%
+
+Now, we rank them from highest
+lossless=True new=132 rounds=42 accept/round=3.14
+
+--- sample 9 ---
+question: How many more people felt inspired frequently than depressed frequently?
+truth:    0.03
+spec:     To determine how many more people felt inspired frequently than depressed frequently, we need to look at the specific percentages provided in the bar chart for the "Frequently" category for each emotion.
+
+1.  **Locate the "Inspired" row:** In the chart, under the "Frequently" column, the percentage for "Inspired" is **16%**.
+2.  **Locate the "Depressed" row:** In the chart, under the "Frequently" column, the percentage for "Depressed" is **13%**.
+3.  **Calculate the difference:** Subtract the percentage for "Depressed
+baseline: To determine how many more people felt inspired frequently than depressed frequently, we need to look at the specific percentages provided in the bar chart for the "Frequently" category for each emotion.
+
+1.  **Locate the "Inspired" row:** In the chart, under the "Frequently" column, the percentage for "Inspired" is **16%**.
+2.  **Locate the "Depressed" row:** In the chart, under the "Frequently" column, the percentage for "Depressed" is **13%**.
+3.  **Calculate the difference:** Subtract the percentage for "Depressed
+lossless=True new=130 rounds=37 accept/round=3.51
+
+[vl] lossless(all)=True
+[vl] total rounds=371 accepted=1333 accept/round=3.59
+[vl-e2e] OK (lossless)
+[vl] loading target /root/autodl-tmp/models/Qwen3-VL-8B-Instruct ...
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<02:40,  4.67it/s]Loading weights:   5%|▍         | 37/750 [00:00<00:08, 87.60it/s]Loading weights:   7%|▋         | 49/750 [00:00<00:07, 93.95it/s]Loading weights:   8%|▊         | 61/750 [00:00<00:06, 99.97it/s]Loading weights:  10%|▉         | 72/750 [00:00<00:06, 101.32it/s]Loading weights:  11%|█         | 83/750 [00:00<00:06, 101.80it/s]Loading weights:  13%|█▎        | 94/750 [00:01<00:07, 83.04it/s] Loading weights:  15%|█▌        | 114/750 [00:01<00:07, 88.83it/s]Loading weights:  17%|█▋        | 125/750 [00:01<00:07, 79.03it/s]Loading weights:  18%|█▊        | 136/750 [00:01<00:07, 84.33it/s]Loading weights:  20%|█▉        | 147/750 [00:01<00:06, 88.40it/s]Loading weights:  21%|██        | 158/750 [00:01<00:07, 78.37it/s]Loading weights:  23%|██▎       | 169/750 [00:01<00:06, 83.84it/s]Loading weights:  24%|██▍       | 180/750 [00:02<00:06, 88.40it/s]Loading weights:  25%|██▌       | 191/750 [00:02<00:07, 77.19it/s]Loading weights:  27%|██▋       | 203/750 [00:02<00:06, 84.96it/s]Loading weights:  28%|██▊       | 213/750 [00:02<00:06, 87.63it/s]Loading weights:  30%|██▉       | 224/750 [00:02<00:05, 92.03it/s]Loading weights:  31%|███▏      | 235/750 [00:02<00:06, 79.32it/s]Loading weights:  33%|███▎      | 246/750 [00:02<00:05, 84.50it/s]Loading weights:  34%|███▍      | 257/750 [00:03<00:05, 89.61it/s]Loading weights:  36%|███▌      | 267/750 [00:03<00:05, 87.98it/s]Loading weights:  37%|███▋      | 277/750 [00:03<00:06, 73.06it/s]Loading weights:  38%|███▊      | 287/750 [00:03<00:06, 69.09it/s]Loading weights:  39%|███▉      | 295/750 [00:03<00:06, 69.99it/s]Loading weights:  40%|████      | 303/750 [00:03<00:06, 70.27it/s]Loading weights:  42%|████▏     | 312/750 [00:03<00:07, 61.61it/s]Loading weights:  43%|████▎     | 323/750 [00:04<00:07, 60.49it/s]Loading weights:  45%|████▍     | 334/750 [00:04<00:06, 69.12it/s]Loading weights:  46%|████▌     | 345/750 [00:04<00:05, 77.66it/s]Loading weights:  47%|████▋     | 356/750 [00:04<00:05, 70.34it/s]Loading weights:  49%|████▉     | 367/750 [00:04<00:04, 76.86it/s]Loading weights:  50%|█████     | 378/750 [00:04<00:05, 70.30it/s]Loading weights:  52%|█████▏    | 389/750 [00:04<00:04, 75.78it/s]Loading weights:  57%|█████▋    | 427/750 [00:05<00:02, 145.20it/s]Loading weights:  63%|██████▎   | 475/750 [00:05<00:01, 227.78it/s]Loading weights:  71%|███████   | 531/750 [00:05<00:00, 263.67it/s]Loading weights:  75%|███████▍  | 561/750 [00:05<00:00, 270.38it/s]Loading weights:  83%|████████▎ | 619/750 [00:05<00:00, 339.09it/s]Loading weights:  89%|████████▉ | 669/750 [00:05<00:00, 380.55it/s]Loading weights:  95%|█████████▍| 709/750 [00:05<00:00, 384.86it/s]Loading weights: 100%|█████████▉| 749/750 [00:05<00:00, 302.40it/s]Loading weights: 100%|██████████| 750/750 [00:05<00:00, 127.10it/s]
+[vl] num_layers=36 eagle_layers=[2, 18, 33]
+[vl] svd head rank=512 candidates=128 energy=0.5510 recon_error=0.6711
+
+--- sample 0 ---
+question: How many food item is shown in the bar graph?
+truth:    14
+spec:     To determine the number of food items shown in the bar graph, we need to count each distinct horizontal bar, as each bar represents one food commodity.
+
+Let's list them out by reading the labels on the left side of the graph, from top to bottom:
+
+1.  Lamb
+2.  Corn
+3.  Barley
+4.  Rye
+5.  Beef
+6.  Wheat
+7.  Coffee
+8.  Tea
+9.  Peanuts
+10. Palm oil
+11. Pork
+12. Rice
+13. Sugar
+14. Cocoa
+
+By counting each of these
+baseline: To determine the number of food items shown in the bar graph, we need to count each distinct horizontal bar, as each bar represents one food commodity.
+
+Let's list them out by reading the labels on the left side of the graph, from top to bottom:
+
+1.  Lamb
+2.  Corn
+3.  Barley
+4.  Rye
+5.  Beef
+6.  Wheat
+7.  Coffee
+8.  Tea
+9.  Peanuts
+10. Palm oil
+11. Pork
+12. Rice
+13. Sugar
+14. Cocoa
+
+By counting each of
+lossless=True new=131 rounds=34 accept/round=3.85
+
+--- sample 1 ---
+question: What is the difference in value between Lamb and Corn?
+truth:    0.57
+spec:     To find the difference in value between Lamb and Corn, we need to:
+
+1.  **Identify the value for Lamb:** Looking at the bar chart, the value for Lamb is listed as **103.7**.
+2.  **Identify the value for Corn:** Looking at the bar chart, the value for Corn is listed as **103.13**.
+3.  **Calculate the difference:** Subtract the smaller value (Corn) from the larger value (Lamb).
+
+    Difference = Value of Lamb - Value of Corn
+    Difference = 103.7 - 103.13
+    Difference
+baseline: To find the difference in value between Lamb and Corn, we need to:
+
+1.  **Identify the value for Lamb:** Looking at the bar chart, the value for Lamb is listed as **103.7**.
+2.  **Identify the value for Corn:** Looking at the bar chart, the value for Corn is listed as **103.13**.
+3.  **Calculate the difference:** Subtract the smaller value (Corn) from the larger value (Lamb).
+
+    Difference = Value of Lamb - Value of Corn
+    Difference = 103.7 - 103.1
+lossless=True new=134 rounds=33 accept/round=4.06
+
+--- sample 2 ---
+question: How many bars are shown in the chart?
+truth:    3
+spec:     To determine the number of bars shown in the chart, I will examine the visual elements presented.
+
+1.  **Identify the chart type:** The chart is a horizontal bar chart. In this type of chart, each bar represents a single data point or category.
+
+2.  **Locate the categories:** On the vertical (y) axis, there are labels for three distinct countries:
+    - Mauritania
+    - Fiji
+    - Madagascar
+
+3.  **Count the bars:** Each of these three country labels has a corresponding horizontal bar extending to the right.
+    - The top bar is labeled "Mauritania".
+    - The middle
+baseline: To determine the number of bars shown in the chart, I will examine the visual elements presented.
+
+1.  **Identify the chart type:** The chart is a horizontal bar chart. In this type of chart, each bar represents a single data point or category.
+
+2.  **Locate the categories:** On the vertical (y) axis, there are labels for three distinct countries:
+    - Mauritania
+    - Fiji
+    - Madagascar
+
+3.  **Count the bars:** Each of these three country labels has a corresponding horizontal bar extending to the right.
+    - The top bar is labeled "Mauritania".
+    -
+lossless=True new=132 rounds=45 accept/round=2.93
+
+--- sample 3 ---
+question: Is the sum value of Madagascar more then Fiji?
+truth:    No
+spec:     Let's analyze the bar chart step by step to answer the question.
+
+1.  **Identify the values for each country:**
+    -   The chart shows the "Armed forces personnel as share of total population" for three countries in 1985.
+    -   For **Madagascar**, the value is **0.21%**.
+    -   For **Fiji**, the value is **0.38%**.
+
+2.  **Compare the two values:**
+    -   We need to determine if the value for Madagascar (0.21%) is more than the value for Fiji (0.38%).
+    -
+baseline: Let's analyze the bar chart step by step to answer the question.
+
+1.  **Identify the values for each country:**
+    -   The chart shows the "Armed forces personnel as share of total population" for three countries in 1985.
+    -   For **Madagascar**, the value is **0.21%**.
+    -   For **Fiji**, the value is **0.38%**.
+
+2.  **Compare the two values:**
+    -   We need to determine if the value for Madagascar (0.21%) is more than the value for Fiji (0
+lossless=True new=137 rounds=43 accept/round=3.19
+
+--- sample 4 ---
+question: What's the value of the lowest bar?
+truth:    23
+spec:     To find the value of the lowest bar, let's examine the chart step by step.
+
+1.  **Identify the bars and their values:** The chart displays two sets of bars, one for 2015 and one for 2016. Each set has two bars representing two different opinions: "Limit its military role" and "Play a more active military role".
+
+    -   **2016:**
+        -   "Limit its military role": 62%
+        -   "Play a more active military role": 29%
+    -   **2015:**
+        -   "Limit
+baseline: To find the value of the lowest bar, let's examine the chart step by step.
+
+1.  **Identify the bars and their values:** The chart displays two sets of bars, one for 2015 and one for 2016. Each set has two bars representing two different opinions: "Limit its military role" and "Play a more active military role".
+
+    -   **2016:**
+        -   "Limit its military role": 62%
+        -   "Play a more active military role": 29%
+    -   **2015:**
+        -
+lossless=True new=132 rounds=35 accept/round=3.77
+
+--- sample 5 ---
+question: What is the difference between the highest and the lowest green bar??
+truth:    6
+spec:     To find the difference between the highest and the lowest green bar, we need to:
+
+1.  **Identify the green bars and their values:**
+    -   The green bars represent the percentage of respondents who believe Japan should "Play a more active military role".
+    -   In 2016, the green bar value is **29%**.
+    -   In 2015, the green bar value is **23%**.
+
+2.  **Determine the highest and lowest values among these green bars:**
+    -   The highest value is **29%** (from 2016).
+    -
+baseline: To find the difference between the highest and the lowest green bar, we need to:
+
+1.  **Identify the green bars and their values:**
+    -   The green bars represent the percentage of respondents who believe Japan should "Play a more active military role".
+    -   In 2016, the green bar value is **29%**.
+    -   In 2015, the green bar value is **23%**.
+
+2.  **Determine the highest and lowest values among these green bars:**
+    -   The highest value is **29%** (from 20
+lossless=True new=136 rounds=32 accept/round=4.25
+
+--- sample 6 ---
+question: What percent who think of President Donald Trump as Dangerous?
+truth:    62
+spec:     To find the percentage of people who think of President Donald Trump as "Dangerous", I will follow these steps:
+
+1.  **Identify the correct category:** Look at the vertical bar chart. The categories are listed on the y-axis. I need to find the bar labeled "Dangerous".
+
+2.  **Locate the corresponding value:** Once I find the "Dangerous" bar, I look at the number at the end of that bar, which represents the percentage.
+
+3.  **Read the value:** The bar for "Dangerous" extends to a value labeled "62".
+
+4.  **Verify the context:** The chart title
+baseline: To find the percentage of people who think of President Donald Trump as "Dangerous", I will follow these steps:
+
+1.  **Identify the correct category:** Look at the vertical bar chart. The categories are listed on the y-axis. I need to find the bar labeled "Dangerous".
+
+2.  **Locate the corresponding value:** Once I find the "Dangerous" bar, I look at the number at the end of that bar, which represents the percentage.
+
+3.  **Read the value:** The bar for "Dangerous" extends to a value labeled "62".
+
+4.  **Verify the context:** The
+lossless=True new=132 rounds=43 accept/round=3.07
+
+--- sample 7 ---
+question: Is the sum of the percents of Charismatic and Well-qualified to be president more than A strong leader ?
+truth:    Yes
+[W1207 16:47:47.549477467 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 226492416 bytes (free: 184287232, total: 25252724736).
+spec:     To determine if the sum of the percentages for "Charismatic" and "Well-qualified to be president" is more than the percentage for "A strong leader", we need to:
+
+1.  **Identify the percentage for "Charismatic"**: From the bar chart, the value is 39%.
+2.  **Identify the percentage for "Well-qualified to be president"**: From the bar chart, the value is 26%.
+3.  **Calculate the sum of these two percentages**: 39% + 26% = 65%.
+4.  **Identify the percentage for "A strong leader"
+baseline: To determine if the sum of the percentages for "Charismatic" and "Well-qualified to be president" is more than the percentage for "A strong leader", we need to:
+
+1.  **Identify the percentage for "Charismatic"**: From the bar chart, the value is 39%.
+2.  **Identify the percentage for "Well-qualified to be president"**: From the bar chart, the value is 26%.
+3.  **Calculate the sum of these two percentages**: 39% + 26% = 65%.
+4.  **Identify the percentage
+lossless=True new=136 rounds=28 accept/round=4.86
+
+--- sample 8 ---
+question: What was the 4th most popular emotion?
+truth:    Inspired
+spec:     To determine the 4th most popular emotion, we need to look at the "NET" column, which represents the total percentage of social media users who experience that emotion (either "Frequently" or "Sometimes").
+
+Let's list the emotions and their corresponding NET percentages from the chart:
+
+1.  **Amused**: 88%
+2.  **Angry**: 71%
+3.  **Connected**: 71%
+4.  **Inspired**: 69%
+5.  **Depressed**: 49%
+6.  **Lonely**: 31%
+
+Now, we rank them from highest to lowest
+baseline: To determine the 4th most popular emotion, we need to look at the "NET" column, which represents the total percentage of social media users who experience that emotion (either "Frequently" or "Sometimes").
+
+Let's list the emotions and their corresponding NET percentages from the chart:
+
+1.  **Amused**: 88%
+2.  **Angry**: 71%
+3.  **Connected**: 71%
+4.  **Inspired**: 69%
+5.  **Depressed**: 49%
+6.  **Lonely**: 31%
+
+Now, we rank them from highest
+lossless=True new=132 rounds=42 accept/round=3.14
+
+--- sample 9 ---
+question: How many more people felt inspired frequently than depressed frequently?
+truth:    0.03
+spec:     To determine how many more people felt inspired frequently than depressed frequently, we need to look at the specific percentages provided in the bar chart for the "Frequently" category for each emotion.
+
+1.  **Locate the "Inspired" row:** In the chart, under the "Frequently" column, the percentage for "Inspired" is **16%**.
+2.  **Locate the "Depressed" row:** In the chart, under the "Frequently" column, the percentage for "Depressed" is **13%**.
+3.  **Calculate the difference:** Subtract the percentage for "Depressed
+baseline: To determine how many more people felt inspired frequently than depressed frequently, we need to look at the specific percentages provided in the bar chart for the "Frequently" category for each emotion.
+
+1.  **Locate the "Inspired" row:** In the chart, under the "Frequently" column, the percentage for "Inspired" is **16%**.
+2.  **Locate the "Depressed" row:** In the chart, under the "Frequently" column, the percentage for "Depressed" is **13%**.
+3.  **Calculate the difference:** Subtract the percentage for "Depressed
+lossless=True new=130 rounds=37 accept/round=3.51
+
+[vl] lossless(all)=True
+[vl] total rounds=372 accepted=1332 accept/round=3.58
+[vl-e2e] OK (lossless)
