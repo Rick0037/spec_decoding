@@ -157,6 +157,7 @@ def _expand_draft_tree_eagle2_batch_ar(
     topk = cfg.topk
     if topk < 1 or cfg.max_tree_nodes < 1:
         raise ValueError("invalid topk/max_tree_nodes")
+    # * beam_width = 每层 frontier 行数上限, 也是每层全局 topk 的 k;topk=8, max_tree_nodes=64 -> 8
     beam_width = min(topk, cfg.max_tree_nodes)
 
     root_topk_ids, root_topk_log_probabilities = _topk_target_log_probs(
@@ -166,6 +167,7 @@ def _expand_draft_tree_eagle2_batch_ar(
     root_log_probabilities = root_topk_log_probabilities[0]
     root_count = int(root_token_ids.shape[0])
 
+    # * cumulative_score = 根到该节点路径上 log_prob 之和, 是最终剪枝的唯一依据
     token_id_chunks = [root_token_ids]
     parent_chunks = [
         torch.full((root_count,), -1, dtype=torch.long, device=device)
@@ -176,11 +178,16 @@ def _expand_draft_tree_eagle2_batch_ar(
     frontier_tokens = root_token_ids.view(root_count, 1)
     frontier_hidden = root_hidden.expand(root_count, -1).contiguous()
     root_key, root_value = root_kv
+    # * 8 条路径各自带一份前缀 KV, 之后每层按父节点行 index_select 分叉
     frontier_key = root_key.expand(root_count, *root_key.shape[1:]).contiguous()
     frontier_value = root_value.expand(root_count, *root_value.shape[1:]).contiguous()
+    # * frontier_scores[i] = 第 i 条路径的累计 log_prob;根层只走一步, 等于根候选自己的 log_prob
     frontier_scores = root_log_probabilities
+    # * frontier_global_indices[i] = 第 i 条路径末节点在全树节点数组里的下标;根层就是 0..7
     frontier_global_indices = torch.arange(root_count, device=device)
 
+    # * total_candidates = 已写进 chunks 的节点数(全树下标计数器);topk=8, num_steps=8 -> 8+7*64=456,
+    # * 最后由 _compact_tree_by_score 压到 max_tree_nodes=64
     total_candidates = root_count
     node_depth = 1
 
@@ -200,9 +207,13 @@ def _expand_draft_tree_eagle2_batch_ar(
             draft_model, child_logits, beam_width
         )
         candidate_width = int(child_topk_ids.shape[1])
+        # * 本层候选总数 N*K;稳态 N=8, K=8 -> candidate_count=64
         candidate_count = frontier_size * candidate_width
 
         # [N,K] 按父节点优先展平, 与串行版的候选创建顺序一致.
+        # * 展平顺序决定了下面 // candidate_width 能还原父行号
+        # * 例:N=2,K=2, frontier_scores=[-0.1,-0.2], child_log_probs=[[-1,-2],[-3,-4]]
+        # *   -> flat_candidate_scores=[-1.1,-2.1,-3.2,-4.2](前 2 个属父 0, 后 2 个属父 1)
         flat_candidate_scores = (
             frontier_scores.unsqueeze(1) + child_topk_log_probabilities
         ).reshape(-1)
@@ -212,23 +223,28 @@ def _expand_draft_tree_eagle2_batch_ar(
         )
 
         # 所有候选都留给最终按分数剪枝, 不只保留进入下一层的 beam.
+        # * 所以下面的 topk 只决定"谁继续展开", 不会把节点从树里删掉
         token_id_chunks.append(flat_candidate_token_ids)
         parent_chunks.append(flat_parent_global_indices)
         cumulative_score_chunks.append(flat_candidate_scores)
 
         # 在整个 frontier 的 N*K 个候选中选下一层 beam, 不再逐父节点保留.
+        # * 跨父节点全局竞争:高分父节点可独占多个名额, 低分父节点可能一个都选不到
         selected_count = min(beam_width, candidate_count)
         selected_scores, selected_flat_indices = torch.topk(
             flat_candidate_scores, k=selected_count, dim=-1
         )
+        # * 展平下标 // K 还原父节点在 frontier 的行号;例:flat 下标 5, K=8 -> 行 0
         selected_parent_rows = selected_flat_indices // candidate_width
 
+        # * token 取候选本身, hidden/KV 取其父节点那一行(父节点 step 的产物)
         frontier_tokens = flat_candidate_token_ids.index_select(
             0, selected_flat_indices
         ).view(selected_count, 1)
         frontier_hidden = child_hidden.index_select(0, selected_parent_rows)
         frontier_key = child_kv[0].index_select(0, selected_parent_rows)
         frontier_value = child_kv[1].index_select(0, selected_parent_rows)
+        # * 选中者成为新路径的累计分;全树下标 = 本层起始下标 + 展平下标
         frontier_scores = selected_scores
         frontier_global_indices = total_candidates + selected_flat_indices
 

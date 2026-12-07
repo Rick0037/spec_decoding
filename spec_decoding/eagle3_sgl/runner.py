@@ -5,16 +5,19 @@ EAGLE3 外层调度:target 多层 act 条件 draft + 树 + verify → 多步生�
 典型调用栈(generate() 一轮 decode):
 
     generate()
-      ├─ target prefill → past, recovery_logits, acts_all
-      ├─ draft_model.prefill() → draft_state(AR 路径)
+      ├─ _prefill_target_and_draft() → past, recovery_logits, acts_all, draft_state
       └─ loop:
-           generate_step_payload()
-             ├─ _build_tree() → expand_draft_tree_ar
-             └─ verify: full_tree_verify_extend|triton
-           target replay append → 更新 past / recovery_logits / acts_all
-           draft_model.extend_tokens() → 更新 draft_state(AR 路径)
+           _build_tree()               → draft 树(expand_draft_tree_ar / StaticGraphDraftTree)
+           verify                      → full_tree_verify_commit(默认)
+                                         或 full_tree_verify_triton|extend(skip_replay=False)
+           _update_draft_after_verify() → 用接受的 token + feature 更新 draft_state
 
-verify 固定为 extend verify:复用前缀 KV,树掩码一次前向 L 节点。
+    generate() 按 cfg 分三条路径, 默认走第 2 条:
+      decode_cuda_graph=True → _generate_static_graph()  StaticCache + verify CUDA graph
+      skip_replay=True      → _generate_no_replay()     verify 顺带提交 KV, 不做 target replay
+      skip_replay=False     → generate() 内联循环        verify 后 target replay append
+
+verify 统一复用前缀 KV, 树掩码一次前向 L 节点。
 """
 
 from __future__ import annotations
@@ -230,7 +233,7 @@ class Eagle3SglGenerator:
             backend == "triton_tree" and target_on_cuda and triton_extend_available()
         )
         verify_fn = full_tree_verify_triton if use_triton else full_tree_verify_extend
-        # * layout 还没有进行剪枝, 非常大
+        # * layout 已按累计分剪枝到 max_tree_nodes(含 confirmed root), L 就是实际 verify 节点数
         with _prof("stage:target_verify"):
             append_list, proposed_draft_tokens = verify_fn(
                 self.target_m,
