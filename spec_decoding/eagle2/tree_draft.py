@@ -14,7 +14,6 @@ from dataclasses import dataclass
 from typing import Callable, List, Optional, Tuple
 
 import torch
-import torch.nn.functional as F
 
 from .config import Eagle2TreeConfig
 
@@ -52,21 +51,11 @@ def _topk_log_probs(
     topk_scores: torch.Tensor,
     k: int,
 ) -> Tuple[List[int], List[float]]:
-    """
-    * [EAGLE2 新增 vs EAGLE1] 将 draft_topk_fn 返回的分数规范为 log 概率。
-
-    若 topk_scores 已是 log-softmax 采样值,直接使用;否则对
-    topk_scores 在 top-k 维上做 log_softmax。
-    """
-    ids = topk_ids[0, :k].tolist()
-    sc = topk_scores[0, :k].float()
-    if sc.numel() == 0:
-        return [], []
-    if sc.max() > 0:
-        logps = F.log_softmax(sc, dim=-1).tolist()
-    else:
-        logps = sc.tolist()
-    return [int(t) for t in ids], [float(x) for x in logps]
+    """取前 k 个候选 token id 及对应 log 概率。"""
+    return (
+        topk_ids[0, :k].tolist(),
+        topk_scores[0, :k].float().tolist(),
+    )
 
 
 def _compact_tree_by_score(
@@ -188,6 +177,7 @@ def expand_draft_tree_topk(
     topk_ids, topk_scores = draft_topk_fn(root_hidden, root_parent_token_id)
     # * convert different score -> log
     # * 每次仅仅截取 topk 个节点
+    # * log 在draft model的时候就输出完了, 这里只是topk
     root_toks, root_lps = _topk_log_probs(topk_ids, topk_scores, K)
 
     # frontier = 当前 beam 上的活跃叶节点,
